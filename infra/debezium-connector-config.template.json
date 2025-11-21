@@ -1,0 +1,61 @@
+{
+  "name": "sqlserver-outbox-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.sqlserver.SqlServerConnector",
+    "database.server.name": "sqlserver",
+    "database.hostname": "__DB_HOST__",
+    "database.port": "__DB_PORT__",
+    "database.user": "__DB_USER__",
+    "database.password": "__DB_PASSWORD__",
+    "database.dbname": "__DB_NAME__",
+    "database.include.list": "__DB_NAME__",
+    "table.include.list": "dbo.outbox_event",
+    "schema.include.list": "dbo",
+    "snapshot.mode": "initial",
+    "plugin.name": "pgoutput",
+    "topic.prefix": "sqlserver",
+
+    "transforms": "outbox",
+    "transforms.outbox.type": "io.debezium.transforms.outbox.EventRouter",
+    "transforms.outbox.route.topic.replacement": "outbox.event.${routedByValue}",
+    "transforms.outbox.route.by.field": "aggregatetype",
+    "transforms.outbox.table.fields.additional.placement": "type:header",
+    "transforms.outbox.table.expand.json.payload": "true",
+
+    "tasks.max": 1,
+    "poll.interval.ms": 1000,
+    "batch.size": 2048,
+    "max.queue.size": 8192,
+    "max.batch.size": 20480,
+
+    "decimal.handling.mode": "string",
+    "include.schema.changes": "false",
+    "publication.autocreate.mode": "all_tables",
+
+    "lsn.commit.interval.ms": 0,
+    "heartbeat.interval.ms": 0,
+    "heartbeat.action.query": "",
+
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "true",
+    "value.converter.schemas.enable": "true",
+
+    "converters": "payload",
+    "converters.payload.type": "io.debezium.converters.CloudEventsConverter",
+    "converters.payload.data.contenttype": "application/json",
+
+    "provide.transaction.metadata": "false",
+    "transaction.topic": "",
+
+    "errors.log.enable": "true",
+    "errors.log.include.messages": "true",
+    "errors.deadletterqueue.topic.name": "",
+    "errors.deadletterqueue.topic.replication.factor": 1,
+    "errors.deadletterqueue.context.headers.enable": "true",
+
+    "offset.storage.file.filename": "/tmp/connect-offsets",
+    "offset.flush.interval.ms": 10000,
+    "offset.flush.timeout.ms": 5000
+  }
+}

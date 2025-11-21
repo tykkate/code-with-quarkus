@@ -39,6 +39,10 @@ nb-configuration.xml
 # Local environment
 .env
 
+# Debezium connector configs with injected secrets (use .template.json files)
+debezium-connector-config.json
+debezium-source-connector-config.json
+
 # Plugin directory
 /.quarkus/cli/plugins/
 # TLS Certificates
